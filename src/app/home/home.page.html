@@ -1,0 +1,63 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>
+      Location Form
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Location Form</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <div class="form-container">
+    <form [formGroup]="locationForm">
+
+      <!-- First Name Field -->
+      <ion-item>
+        <ion-label position="floating">First Name</ion-label>
+        <ion-input formControlName="firstName" type="text"></ion-input>
+      </ion-item>
+      <ion-text color="danger" *ngIf="locationForm.get('firstName')?.invalid && locationForm.get('firstName')?.touched">
+        <small>First Name is required</small>
+      </ion-text>
+
+      <!-- Last Name Field -->
+      <ion-item>
+        <ion-label position="floating">Last Name</ion-label>
+        <ion-input formControlName="lastName" type="text"></ion-input>
+      </ion-item>
+      <ion-text color="danger" *ngIf="locationForm.get('lastName')?.invalid && locationForm.get('lastName')?.touched">
+        <small>Last Name is required</small>
+      </ion-text>
+
+      <!-- Latitude Field -->
+      <ion-item>
+        <ion-label position="floating">Latitude (-90 to 90)</ion-label>
+        <ion-input formControlName="latitude" type="number"></ion-input>
+      </ion-item>
+      <ion-text color="danger" *ngIf="locationForm.get('latitude')?.invalid && locationForm.get('latitude')?.touched">
+        <small>Latitude is required and must be between -90 and 90</small>
+      </ion-text>
+
+      <!-- Longitude Field -->
+      <ion-item>
+        <ion-label position="floating">Longitude (-180 to 180)</ion-label>
+        <ion-input formControlName="longitude" type="number"></ion-input>
+      </ion-item>
+      <ion-text color="danger" *ngIf="locationForm.get('longitude')?.invalid && locationForm.get('longitude')?.touched">
+        <small>Longitude is required and must be between -180 and 180</small>
+      </ion-text>
+
+      <!-- Next Button -->
+      <ion-button expand="block" (click)="onNext()" [disabled]="locationForm.invalid" class="next-button">
+        Next
+      </ion-button>
+
+    </form>
+  </div>
+</ion-content>
+

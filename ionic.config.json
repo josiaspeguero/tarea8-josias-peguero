@@ -1,0 +1,7 @@
+{
+  "name": "josi-ionic",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

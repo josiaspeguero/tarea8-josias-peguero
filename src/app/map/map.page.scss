@@ -1,0 +1,21 @@
+#map {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+ion-content {
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+
+// Move map controls down to avoid header overlap
+::ng-deep .leaflet-top {
+  top: 60px !important;
+}
